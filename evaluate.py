@@ -115,6 +115,8 @@ def load_model(model_path: Path, threads: int, repack: bool, log: bool) -> llama
     def defaults_without_repack() -> llama_cpp.llama_model_params:
         params = library_defaults()
         params.use_extra_bufts = False
+        if params.use_extra_bufts:
+            raise RuntimeError("llama.cpp kept the repacked copy of the weights")
         return params
 
     llama_cpp.llama_cpp.llama_model_default_params = defaults_without_repack

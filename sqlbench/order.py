@@ -3,18 +3,22 @@
 
 """Compare the answers of one precision between two orders of the same questions.
 
-The order experiment (`.github/workflows/order.yml`) asks the 200 questions of
+The order experiment (`.github/workflows/order.yml`) asks the questions of
 the first run twice under each condition: alone, as in the first run, and inside
-all 1034 questions, as in the accuracy run. The questions keep their relative
+the full development set, as in the accuracy run. The questions keep their relative
 order; what changes is which question comes right before each of them, and with
 it what llama.cpp still holds in its cache.
 """
 
 from typing import Any
 
+from sqlbench.report import FULL_DEV_QUESTIONS
+from sqlbench.settings import FULL_QUESTIONS
+
 HEADER = (
     "| Condition | Start of the prompt | Weights | Other answer text | Other outcome "
-    "| Correct of the 200: alone / inside the 1034 | Correct of all 1034 "
+    f"| Correct of the {FULL_QUESTIONS}: alone / inside the {FULL_DEV_QUESTIONS} "
+    f"| Correct of all {FULL_DEV_QUESTIONS} "
     "| Seconds per question: alone / inside | Prompt tokens read per question: alone / inside |\n"
     "|---|---|---|---|---|---|---|---|---|\n"
 )
@@ -99,7 +103,7 @@ def order_row(
     alone_weights: str,
     inside_weights: str,
 ) -> str:
-    """Return one row of the table: a condition with its run of the 200 questions alone and inside the 1034."""
+    """Return one row of the table: the sampled questions alone, and those same questions inside the full set."""
     counts = compare(alone, inside)
     shared = _shared(alone, inside)
     n = counts["shared"]

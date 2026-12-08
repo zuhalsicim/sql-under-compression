@@ -105,6 +105,13 @@ def _accuracy_counts(accuracy: dict[str, Any], *, require_full_dev: bool) -> tup
     return summary["correct"], summary["questions"]
 
 
+def _lost_and_gained(before: dict[Any, Any], after: dict[Any, Any]) -> tuple[int, int]:
+    """Questions the baseline got right and this run got wrong, and the reverse."""
+    lost = sum(1 for index in before if before[index] and not after[index])
+    gained = sum(1 for index in before if after[index] and not before[index])
+    return lost, gained
+
+
 def _change(precision: str, result: dict[str, Any], baseline: dict[str, Any] | None) -> str:
     """Describe the accuracy of one precision against the baseline, question by question.
 
@@ -118,8 +125,7 @@ def _change(precision: str, result: dict[str, Any], baseline: dict[str, Any] | N
     after = {row["index"]: row["correct"] for row in result["per_question"]}
     if before.keys() != after.keys():
         return "not comparable: different questions"
-    lost = sum(1 for index in before if before[index] and not after[index])
-    gained = sum(1 for index in before if after[index] and not before[index])
+    lost, gained = _lost_and_gained(before, after)
     points = 100 * (gained - lost) / len(before)
     return f"{points:+.1f} points (lost {lost}, gained {gained}, {_p_value(lost, gained)})"
 
@@ -194,8 +200,10 @@ def describe_differences(results: dict[str, dict[str, Any]]) -> str:
         if before.keys() != after.keys():
             continue
         other_text = sum(1 for index in before if before[index]["sql"] != after[index]["sql"])
-        lost = sum(1 for index in before if before[index]["correct"] and not after[index]["correct"])
-        gained = sum(1 for index in before if after[index]["correct"] and not before[index]["correct"])
+        lost, gained = _lost_and_gained(
+            {index: row["correct"] for index, row in before.items()},
+            {index: row["correct"] for index, row in after.items()},
+        )
         split = most_even_split_below(lost + gained)
         if split:
             needed = f"the split would have to be at least {split[0]} to {split[1]} to fall below 0.05"

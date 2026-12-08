@@ -15,7 +15,7 @@ line-length = 120
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP", "SIM", "C90", "PL", "RUF", "BLE"]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C90", "PL", "RUF", "ARG", "BLE"]
 ignore = [
     "PLR0913",  # explicit table/report parameters are clearer than config dicts
     "PLR2004",  # small numerical constants in formatting and interval formulas
@@ -83,17 +83,31 @@ disallow_incomplete_defs = false
 disallow_untyped_calls = false
 
 [tool.vulture]
-paths = ["sqlbench", "imagebench"]
-min_confidence = 80
+paths = [
+    "sqlbench",
+    "imagebench",
+    "tests",
+    "compare_runs.py",
+    "compress.py",
+    "evaluate.py",
+    "evaluate_with_pruna.py",
+    "fetch_spider.py",
+    "make_table.py",
+    "order_table.py",
+]
+min_confidence = 60
+# Pruna's EvaluationAgent calls these StatefulMetric hooks.
+ignore_names = ["call_type", "compute"]
 
 [tool.importlinter]
 root_package = "sqlbench"
 
 [[tool.importlinter.contracts]]
-name = "Reporting and prompt builders sit above leaf SQL and statistics helpers"
+name = "The order table sits on the accuracy report, which sits above leaf SQL and statistics helpers"
 type = "layers"
 layers = [
-    "sqlbench.report | sqlbench.order | sqlbench.prompt",
+    "sqlbench.order",
+    "sqlbench.report | sqlbench.prompt",
     "sqlbench.sqlexec | sqlbench.sqlclean | sqlbench.stats | sqlbench.sampling | sqlbench.checksum | sqlbench.settings",
 ]
 
