@@ -1,6 +1,6 @@
 [project]
 name = "sql-under-compression"
-version = "0.1.0"
+version = "1.0.2"
 description = "Accuracy, memory, and latency of quantized Qwen2.5-Coder-1.5B-Instruct on Spider SQLite execution."
 readme = "README.md"
 license = { file = "LICENSE" }
