@@ -66,7 +66,7 @@ What the numbers say, and what they do not say:
 
 [`Qwen/Qwen2.5-Coder-1.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct),
 revision `2e1fd397ee46e1388853d2af2c993145b0f1098a`. It has 1.54 billion weights.
-It is not gated and its licence is Apache-2.0.
+It is not gated and its license is Apache-2.0.
 
 ### Compression
 
@@ -312,9 +312,9 @@ pytest imagebench/tests
 
 </details>
 
-## Sources and licences
+## Sources and licenses
 
-- Code in this repository: MIT, see `LICENSE`.
+- Code in this repository: Apache-2.0, see `LICENSE`.
 - Model: Qwen2.5-Coder-1.5B-Instruct by Alibaba Cloud, Apache-2.0. <https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct>
 - Data: Spider by Yu et al., 2018 (<https://arxiv.org/abs/1809.08887>), CC BY-SA 4.0.
   Downloaded from the Hugging Face dataset repository [`xlangai/spider`](https://huggingface.co/datasets/xlangai/spider),
