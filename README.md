@@ -1,3 +1,5 @@
+> **Archived note:** Active development moved into [invaria v1.1.0](https://github.com/zuhalsicim/invaria) (`safety.rag_sql_integrity` and `precision.quantization_collapse`).
+
 # SQL under compression
 
 [![benchmark](https://github.com/zuhalsicim/sql-under-compression/actions/workflows/benchmark.yml/badge.svg)](https://github.com/zuhalsicim/sql-under-compression/actions/workflows/benchmark.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24711638.svg)](https://doi.org/10.5281/zenodo.24711638)
